@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c2b22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ميزانية | Mizaniyah</title>
+<link rel="manifest" id="mani">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--emerald:#0e7a5f;--emerald-d:#0c5f4a;--emerald-l:#16a37e;--navy:#0c2b22;--ink:#1f2d29;--red:#e2574c;--red-l:#fdecea;--orange:#f0a13c;--orange-l:#fdf2e3;--green-soft:#e8f5ef;--bg:#f4f6f5;--card:#ffffff;--muted:#8a9a94;--line:#eef1f0;--shadow:0 10px 30px rgba(12,43,34,.08);--shadow-sm:0 4px 14px rgba(12,43,34,.06)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html[dir=rtl] *{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+html[dir=ltr] *{font-family:"Inter",system-ui,sans-serif}
+html,body{height:100%}
+body{background:#0a1612;color:var(--ink);overflow:hidden}
+.phone{position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:481px){body{display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 600px at 50% -10%,#10342a,#070f0c)}.phone{position:relative;height:880px;max-height:96vh;border-radius:38px;border:1px solid rgba(255,255,255,.06);box-shadow:0 40px 90px rgba(0,0,0,.55)}}
+.appbar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px;background:var(--bg);position:relative;z-index:6}
+.brandmini{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--emerald-d)}
+.brandmini .m{width:28px;height:28px;border-radius:9px;background:var(--emerald);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.langbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--emerald-d);cursor:pointer;display:flex;align-items:center;gap:6px}
+.langbtn:active{transform:scale(.96)}
+.viewport{flex:1;position:relative;overflow:hidden}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:100px}
+.scroll::-webkit-scrollbar{display:none}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.active{animation:none}*{transition:none!important}}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 18px 14px}
+.topbar h1{font-size:21px;font-weight:700}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);border:none;cursor:pointer;font-size:17px}
+.tgl{width:52px;height:30px;border-radius:20px;background:var(--emerald);position:relative;border:none;cursor:pointer;transition:.25s;flex:none}
+html[dir=rtl] .tgl::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
+html[dir=rtl] .tgl.off::after{right:25px}
+html[dir=ltr] .tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
+html[dir=ltr] .tgl.off::after{left:25px}
+.tgl.off{background:#cdd6d2}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow-sm);padding:18px;margin:0 18px 14px}
+.row{display:flex;gap:14px;margin:0 18px 14px}.row .card{margin:0;flex:1}
+.hero{background:linear-gradient(135deg,var(--emerald) 0%,var(--emerald-d) 100%);color:#fff;border-radius:26px;margin:0 18px 16px;padding:22px;position:relative;overflow:hidden}
+.hero .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .b1{width:180px;height:180px;top:-60px;inset-inline-start:-40px}.hero .b2{width:120px;height:120px;bottom:-50px;inset-inline-start:40px}
+.ring{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#7be0b5 0 72%,rgba(255,255,255,.18) 0);position:relative;flex:none}
+.ring .inner{width:104px;height:104px;border-radius:50%;background:var(--emerald-d);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .score{font-size:40px;font-weight:700;line-height:1}.ring .of{font-size:13px;opacity:.8;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:14px;font-size:13px;font-weight:600;margin-top:8px}
+.muted{color:var(--muted);font-size:13px}.big{font-size:26px;font-weight:700}
+.alert{display:flex;align-items:center;gap:12px;background:var(--orange-l);border-radius:18px;padding:14px 16px;margin:0 18px 16px}
+.alert .ic{width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.alert.green{background:var(--green-soft)}.alert.green .ic{background:var(--emerald)}
+.static{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.up{background:var(--green-soft);color:var(--emerald)}.down{background:var(--red-l);color:var(--red)}
+.cta{display:block;width:calc(100% - 36px);margin:6px 18px 18px;background:linear-gradient(135deg,var(--emerald),var(--emerald-d));color:#fff;border:none;border-radius:18px;padding:17px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(14,122,95,.3)}
+.cta:active{transform:scale(.985)}
+.list .li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.list .li:last-child{border-bottom:none}
+.li .av{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.li .mid{flex:1}.li .mid .t{font-weight:700;font-size:15px}.li .mid .s{font-size:12px;color:var(--muted);margin-top:3px}
+.li .amt{text-align:end;font-weight:700;font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:9px;margin-top:5px}
+.tag.hi{background:var(--red-l);color:var(--red)}.tag.mid{background:var(--orange-l);color:var(--orange)}.tag.lo{background:var(--green-soft);color:var(--emerald)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:16px}
+.bar{height:8px;border-radius:6px;background:#eef1f0;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:6px}
+.navbar{position:absolute;bottom:0;left:0;right:0;height:78px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:10px;z-index:30}
+.nav{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;flex:1;padding-top:8px}
+.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9}.nav.on{color:var(--emerald)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.expcard{background:#f7faf9;border-radius:16px;padding:13px;display:flex;align-items:center;gap:10px}
+.expcard .ei{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.proto-badge{display:inline-block;background:var(--orange-l);color:var(--orange);font-size:11px;font-weight:700;padding:5px 12px;border-radius:12px;margin:0 18px 12px}
+.chat-b{max-width:86%;padding:14px 16px;border-radius:18px;font-size:14px;line-height:1.6;margin-bottom:10px}
+.chat-b.ai{background:#fff;box-shadow:var(--shadow-sm)}
+html[dir=rtl] .chat-b.ai{border-top-right-radius:4px}html[dir=ltr] .chat-b.ai{border-top-left-radius:4px}
+.chat-b.me{background:var(--emerald);color:#fff;margin-inline-start:auto}
+html[dir=rtl] .chat-b.me{border-top-left-radius:4px}html[dir=ltr] .chat-b.me{border-top-right-radius:4px}
+.typing{display:flex;gap:4px;padding:16px}.typing span{width:8px;height:8px;border-radius:50%;background:#bcd;animation:blink 1.2s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.dcard{background:#fff;border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;border:1px solid var(--line);animation:fade .4s ease}
+.dcard .dhead{padding:16px 18px;color:#fff;font-weight:700}.dcard .dhead .rec{font-size:18px;margin-top:4px}
+.dcard.ok .dhead{background:linear-gradient(135deg,#0e7a5f,#0c5f4a)}.dcard.warn .dhead{background:linear-gradient(135deg,#f0a13c,#d9822b)}.dcard.bad .dhead{background:linear-gradient(135deg,#e2574c,#c23e34)}
+.dcard .drow{display:flex;justify-content:space-between;padding:12px 18px;font-size:14px;border-bottom:1px solid var(--line)}.dcard .drow:last-child{border-bottom:none}.dcard .drow .k{color:var(--muted)}.dcard .drow .v{font-weight:700}
+.dcard .daction{margin:0;padding:14px 18px;background:var(--green-soft);font-size:13px;font-weight:600;color:var(--emerald-d)}
+.savecard{background:#fff;border-radius:20px;box-shadow:var(--shadow);margin:0 18px 14px;padding:18px;border:1px dashed var(--emerald-l);animation:fade .4s ease}
+.savecard .sh{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:8px}
+.savecard .amt-in{display:flex;align-items:center;gap:8px;margin:12px 0;background:#f7faf9;border-radius:14px;padding:6px}
+.savecard .amt-in input{width:70px;border:none;background:none;font-size:20px;font-weight:700;text-align:center;color:var(--emerald-d);outline:none}
+.savecard .amt-in button{width:34px;height:34px;border-radius:10px;border:none;background:#fff;box-shadow:var(--shadow-sm);font-size:18px;font-weight:700;color:var(--emerald);cursor:pointer}
+.savecard .btns{display:flex;gap:10px;margin-top:6px}.savecard .btns button{flex:1;border:none;border-radius:14px;padding:13px;font-weight:700;font-size:14px;cursor:pointer}
+.savecard .accept{background:var(--emerald);color:#fff}.savecard .skip{background:#eef1f0;color:var(--ink)}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:8px 18px}.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;background:var(--green-soft);color:var(--emerald-d);border:none;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chatbar{display:flex;align-items:center;gap:10px;padding:10px 18px}
+.chatbar input{flex:1;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;outline:none}
+.chatbar .send{width:50px;height:50px;border-radius:16px;background:var(--emerald);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-size:18px}.chatbar .send:disabled{opacity:.5}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}.setrow:last-child{border-bottom:none}
+.seg{display:flex;background:#eef1f0;border-radius:12px;padding:3px}.seg button{border:none;background:none;padding:8px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}.seg button.on{background:#fff;color:var(--emerald-d);box-shadow:var(--shadow-sm)}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:#111d18;color:#fff;padding:13px 20px;border-radius:14px;font-size:13px;font-weight:600;max-width:320px;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.empty{text-align:center;color:var(--muted);padding:30px 20px;font-size:14px}
+</style></head>
+<body>
+<div class="phone">
+  <div class="welcome" id="welcome" style="position:absolute;inset:0;z-index:60;background:linear-gradient(160deg,#0e7a5f,#0c2b22);color:#fff;display:flex;flex-direction:column;padding:0 30px 24px;overflow-y:auto">
+    <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.06);top:-120px;inset-inline-end:-100px"></div>
+    <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06);bottom:60px;inset-inline-start:-80px"></div>
+    <div style="margin-top:48px;text-align:center;position:relative;z-index:2"><div style="width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:18px">⚖️</div><h1 style="font-size:34px">ميزانية</h1><div style="opacity:.7;font-size:15px;letter-spacing:3px;margin-top:2px">M I Z A N I Y A H</div></div>
+    <div id="w_slogan" style="font-size:22px;font-weight:600;margin-top:28px;line-height:1.5;position:relative;z-index:2"></div>
+    <div id="w_sub" style="opacity:.82;font-size:15px;margin-top:14px;line-height:1.7;position:relative;z-index:2"></div>
+    <div style="display:flex;gap:10px;margin-top:24px;position:relative;z-index:2">
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 8px;text-align:center;font-size:12px;font-weight:600"><span style="font-size:22px;display:block;margin-bottom:6px">⚖️</span><span id="w_f1"></span></div>
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 8px;text-align:center;font-size:12px;font-weight:600"><span style="font-size:22px;display:block;margin-bottom:6px">🛡️</span><span id="w_f2"></span></div>
+      <div style="flex:1;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 8px;text-align:center;font-size:12px;font-weight:600"><span style="font-size:22px;display:block;margin-bottom:6px">✨</span><span id="w_f3"></span></div>
+    </div>
+    <button id="w_start" style="flex:none;margin:24px 0 10px;background:#fff;color:var(--emerald-d);border:none;border-radius:18px;padding:18px;font-size:17px;font-weight:700;cursor:pointer;position:relative;z-index:2" onclick="enterApp()"></button>
+    <button onclick="toggleLang()" style="position:absolute;top:26px;inset-inline-end:26px;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;z-index:3" id="w_lang">EN</button>
+  </div>
+  <div class="appbar"><div class="brandmini"><div class="m">⚖️</div><span id="brandName">ميزانية</span></div><button class="langbtn" onclick="toggleLang()"><span>🌐</span><span id="langLabel">EN</span></button></div>
+  <div class="viewport"><div class="scroll" id="scroll">
+  <section class="screen active" data-screen="home">
+    <div class="topbar"><button class="iconbtn" onclick="go('settings')">⚙️</button><h1 id="t_home"></h1><span style="width:42px"></span></div>
+    <div class="hero"><div class="blob b1"></div><div class="blob b2"></div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div class="ring"><div class="inner"><div class="score" id="h_score">72</div><div class="of">/ 100</div></div></div>
+        <div style="text-align:start;flex:1"><div style="opacity:.85;font-size:14px" id="h_hi"></div><div style="font-size:20px;font-weight:700;margin:4px 0 8px" id="h_scoreLabel"></div>
+          <span class="pill">🏆 <span id="h_level"></span></span><br><span class="pill">↗ <span id="h_week"></span></span></div>
+      </div>
+    </div>
+    <div class="alert"><div class="ic">🔔</div><div style="font-size:13px;font-weight:600" id="h_alert"></div></div>
+    <div class="row">
+      <div class="card"><div class="static up">↑</div><div class="muted" style="margin-top:10px" id="h_savTitle"></div><div class="big" style="margin:4px 0"><span id="h_sav"></span></div><div class="muted" style="font-size:11px" id="h_savSub"></div></div>
+      <div class="card"><div class="static down">↓</div><div class="muted" style="margin-top:10px" id="h_comTitle"></div><div class="big" style="margin:4px 0"><span id="h_com"></span></div><div class="muted" style="font-size:11px" id="h_comSub"></div></div>
+    </div>
+    <div class="card" style="display:flex;align-items:center;gap:14px"><div class="static up" style="background:var(--green-soft)">📈</div><div style="flex:1;text-align:center"><div class="muted" id="h_netTitle"></div><div class="big" style="color:var(--emerald);margin-top:4px"><span id="h_net"></span></div></div></div>
+    <button class="cta" onclick="go('protect')" id="h_cta"></button>
+  </section>
+  <section class="screen" data-screen="commit">
+    <div class="topbar"><button class="iconbtn" onclick="go('settings')">⚙️</button><h1 id="t_commit"></h1><span style="width:42px"></span></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px"><div class="static down">💳</div><div style="flex:1;text-align:start"><div class="sec-title" style="justify-content:flex-start" id="c_summary"></div><div class="muted" id="c_totalTitle"></div><div class="big" style="margin-top:4px"><span id="c_total"></span></div></div></div>
+      <div style="margin-top:16px"><div style="display:flex;justify-content:space-between;font-size:13px"><span class="muted" id="c_ratioTitle"></span><span style="color:var(--orange);font-weight:700" id="c_ratio"></span></div><div class="bar"><i style="width:38%;background:linear-gradient(90deg,var(--emerald),var(--orange))"></i></div><div class="muted" style="margin-top:8px;font-size:12px" id="c_status"></div></div></div>
+    <div class="card"><div class="sec-title" style="justify-content:flex-start" id="c_listTitle"></div><div class="list" id="c_list"></div></div>
+    <button class="cta" id="c_cta" onclick="toast(T('c_ctaToast'))"></button>
+  </section>
+  <section class="screen" data-screen="protect">
+    <div class="topbar"><button class="iconbtn" onclick="go('settings')">⚙️</button><h1 id="t_protect"></h1><span style="width:42px"></span></div>
+    <div class="hero"><div class="blob b1"></div><div style="display:flex;align-items:center;gap:14px"><div class="static" style="background:rgba(255,255,255,.18);color:#fff;font-size:24px">🛡️</div><div style="text-align:start;flex:1"><div style="font-size:19px;font-weight:700;margin-bottom:6px" id="p_heroTitle"></div><div style="font-size:13px;opacity:.9;line-height:1.7" id="p_heroDesc"></div></div></div></div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px"><div class="static" style="background:var(--green-soft)">🛡️</div><div style="text-align:start"><div style="font-weight:700" id="p_toggleLabel"></div><div class="muted" id="p_state"></div></div></div><button class="tgl off" id="protToggle" onclick="toggleProt(this)"></button></div>
+    <div id="p_suggestWrap"></div>
+    <button class="cta" style="background:linear-gradient(135deg,var(--orange),#d9822b);box-shadow:0 10px 24px rgba(240,161,60,.3)" id="p_simBtn" onclick="simulatePurchase()"></button>
+    <div class="card"><div class="sec-title" style="justify-content:space-between"><span class="tag lo" id="p_essTag"></span><span id="p_essTitle"></span></div><div class="grid2" style="margin-top:8px" id="p_essGrid"></div></div>
+    <div class="card"><div class="sec-title" style="justify-content:space-between"><span class="tag mid" id="p_funTag"></span><span id="p_funTitle"></span></div><div class="grid2" style="margin-top:8px" id="p_funGrid"></div></div>
+  </section>
+  <section class="screen" data-screen="coach">
+    <div style="display:flex;align-items:center;gap:12px;justify-content:flex-start;padding:14px 18px"><div class="static" style="background:var(--green-soft);color:var(--emerald)">✨</div><div style="text-align:start"><div style="font-weight:700;font-size:17px" id="ai_title"></div><div class="muted" id="ai_sub"></div></div></div>
+    <div style="padding:0 18px" id="chatLog"></div>
+  </section>
+  <section class="screen" data-screen="forecast">
+    <div class="topbar"><button class="iconbtn" onclick="go('settings')">⚙️</button><h1 id="t_forecast"></h1><span style="width:42px"></span></div>
+    <div class="hero"><div class="blob b1"></div><div class="blob b2"></div><div style="text-align:start"><div style="font-weight:700;font-size:17px;margin-bottom:14px" id="f_title"></div><div style="opacity:.85;font-size:14px" id="f_expTitle"></div><div style="font-size:42px;font-weight:700;margin:6px 0"><span id="f_exp"></span></div><div class="pill" style="background:rgba(255,255,255,.15);line-height:1.6">⚠️ <span id="f_warn"></span></div></div></div>
+    <div class="alert"><div class="ic">🔔</div><div style="text-align:start"><div style="font-weight:700;font-size:14px" id="f_alertTitle"></div><div class="muted" style="margin-top:2px" id="f_alertSub"></div></div></div>
+    <div class="card"><div class="sec-title" style="justify-content:flex-start" id="f_patTitle"></div><div style="margin-top:6px" id="f_bars"></div></div>
+    <div class="alert green"><div class="ic">💡</div><div style="text-align:start"><div style="font-weight:700;font-size:14px" id="f_tipTitle"></div><div class="muted" style="margin-top:2px" id="f_tip"></div></div></div>
+  </section>
+  <section class="screen" data-screen="settings">
+    <div class="topbar"><span style="width:42px"></span><h1 id="t_settings"></h1><span style="width:42px"></span></div>
+    <div class="card"><div class="setrow"><span style="font-weight:700" id="s_lang"></span><div class="seg"><button id="s_ar" onclick="setLang('ar')">العربية</button><button id="s_en" onclick="setLang('en')">English</button></div></div>
+      <div class="setrow"><span style="font-weight:700" id="s_dark"></span><button class="tgl off" onclick="this.classList.toggle('off')"></button></div>
+      <div class="setrow"><span style="font-weight:700" id="s_notif"></span><button class="tgl" onclick="this.classList.toggle('off')"></button></div></div>
+    <div class="proto-badge" id="s_proto"></div>
+    <div class="card" style="text-align:center"><div class="muted" style="line-height:1.7" id="s_about"></div></div>
+  </section>
+  </div></div>
+  <div id="coachFooter" style="display:none;position:absolute;bottom:78px;left:0;right:0;background:var(--bg);z-index:25"><div class="quick" id="quickChips"></div><div class="chatbar"><button class="send" id="sendBtn" onclick="sendChat()">➤</button><input id="chatInput" onkeydown="if(event.key==='Enter')sendChat()"></div></div>
+  <div class="navbar" id="navbar"></div>
+</div>
+<div id="toast"></div>
+<script>
+var FIN={monthlyIncome:12800,currentBalance:8900,savings:2600,upcomingCommitments:4850,healthScore:72,
+  commitments:[{key:"tabby",amount:420,days:3,risk:"hi",icon:"🛍️",bg:"var(--green-soft)"},{key:"tamara",amount:310,days:5,risk:"mid",icon:"🛒",bg:"var(--orange-l)"},{key:"car",amount:1950,days:12,risk:"mid",icon:"🚗",bg:"#eef0fb"},{key:"phone",amount:280,days:15,risk:"lo",icon:"📱",bg:"#eef1f0"},{key:"credit",amount:1890,days:21,risk:"hi",icon:"💳",bg:"var(--red-l)"}],
+  essentials:[{key:"fuel",amount:480,icon:"⛽"},{key:"grocery",amount:1200,icon:"🛒"},{key:"pharmacy",amount:220,icon:"💊"},{key:"bills",amount:500,icon:"📄"}],
+  fun:[{key:"coffee",amount:320,icon:"☕"},{key:"dining",amount:580,icon:"🍽️"},{key:"cinema",amount:120,icon:"🎬"},{key:"clothes",amount:460,icon:"👕"}],
+  spend:{essentials:2400,fun:1180,commitments:4850,savingsFlow:900},expectedEndBalance:3900};
+var I18N={
+ar:{dir:"rtl",langBtn:"EN",cur:"ر.س",
+ w_slogan:"رصيدك لا يساوي قدرتك على الشراء.",w_sub:"منصة مالية ذكية تجمع حساباتك والتزاماتك في مكان واحد، وتخبرك متى يكون الإنفاق آمناً.",w_f1:"ميزان السلامة",w_f2:"حماية ذكية",w_f3:"مدرب مالي",w_start:"ابدأ الآن ←",
+ brand:"ميزانية",nav_home:"الرئيسية",nav_commit:"الالتزامات",nav_protect:"الحماية",nav_coach:"المدرب",nav_forecast:"التوقعات",
+ t_home:"ميزانية",t_commit:"الالتزامات",t_protect:"وضع الحماية الذكي",t_forecast:"التوقعات المالية",t_settings:"الإعدادات",
+ h_hi:"أهلاً، يزيد",h_scoreLabel:"سكور السلامة المالية",h_level:"باني ثروة مبتدئ",h_week:"4+ هذا الأسبوع",h_alert:"تنبيه: لديك التزامات قريبة خلال 7 أيام بقيمة {v}",h_savTitle:"الرصيد والمدخرات",h_savSub:"الرصيد المتاح، الادخار، المحفظة",h_comTitle:"الالتزامات القادمة",h_comSub:"تابي، تمارا، قسط سيارة، جوال",h_netTitle:"الصافي المتوقع بعد الالتزامات",h_cta:"🛡️ تفعيل وضع الحماية",
+ c_summary:"📄 ملخص الشهر",c_totalTitle:"إجمالي الالتزامات هذا الشهر",c_ratioTitle:"نسبة الالتزامات من الدخل",c_status:"ℹ️ الحالة: مقبولة لكن تحتاج مراقبة",c_listTitle:"☰ الالتزامات",c_cta:"✅ محاكاة السداد الكامل",c_ctaToast:"محاكاة السداد الكامل — نموذج أولي ببيانات تجريبية",
+ com_tabby:"تابي",com_tamara:"تمارا",com_car:"قسط سيارة",com_phone:"فاتورة جوال",com_credit:"بطاقة ائتمانية",days:"بعد {n} أيام",risk_hi:"مرتفع",risk_mid:"متوسط",risk_lo:"منخفض",
+ p_heroTitle:"وضع الحماية الذكي",p_heroDesc:"عند التفعيل، يحلل التطبيق المصاريف الترفيهية فقط ويقترح تحويل نسبة بسيطة للادخار أو الاستثمار — بموافقتك دائماً.",p_toggleLabel:"تفعيل وضع الحماية",p_state_off:"متوقف",p_state_on:"مُفعّل",p_essTag:"لا يتدخل التطبيق",p_essTitle:"المصاريف الأساسية",p_funTag:"يتم تحليلها ذكياً",p_funTitle:"المصاريف الترفيهية",p_simBtn:"☕ محاكاة عملية ترفيهية",
+ exp_fuel:"بنزين",exp_grocery:"سوبرماركت",exp_pharmacy:"صيدلية",exp_bills:"فواتير",exp_coffee:"قهوة",exp_dining:"مطاعم فاخرة",exp_cinema:"سينما",exp_clothes:"ملابس",
+ sug_title:"اقتراح ادخار ذكي",sug_body:"أنفقت {spent} على {item}. هل ترغب بتحويل {save} إلى خطة ادخارك؟",sug_reason:"نسبة {pct}% مقترحة حسب وضعك المالي: {why}",sug_accept:"تحويل الآن",sug_skip:"تخطي",sug_done:"تم تحويل {v} إلى مدخراتك ✅",sug_skipped:"تم التخطي — ما راح نزعجك 👍",
+ f_title:"🧮 توقع نهاية الشهر",f_expTitle:"الرصيد المتوقع",f_warn:"احتمال عجز بين 400 إلى 600 ر.س إذا زاد الصرف الترفيهي",f_alertTitle:"تنبيه قريب",f_alertSub:"قسط تمارا القادم قد يضغط ميزانيتك خلال 5 أيام",f_patTitle:"📊 نمط الصرف هذا الشهر",pat_essentials:"الأساسيات",pat_fun:"الترفيه",pat_commitments:"الالتزامات",pat_savings:"الادخار",f_tipTitle:"نصيحة اليوم",f_tip:"خفّض مصاريف المطاعم هذا الأسبوع بنسبة 20% لتحافظ على سكورك فوق 75.",
+ ai_title:"المدرب المالي الذكي",ai_sub:"● اسأل قبل ما تشتري",ai_welcome:"أنا مدربك المالي. اسألني أي سؤال مالي — شراء، قسط، سفر، أو هدف ادخار — وأحلل لك القرار بالأرقام بناءً على دخلك والتزاماتك.",ai_placeholder:"اسأل المدرب...",q1:"أقدر أشتري ساعة بـ 2000 ر.س؟",q2:"هل أقدر آخذ قسط سيارة 1800؟",q3:"أقدر أسافر الشهر القادم؟",q4:"كيف أوصل لادخار 20000؟",
+ s_lang:"اللغة",s_dark:"الوضع الداكن",s_notif:"الإشعارات",s_proto:"⚠️ نموذج أولي ببيانات تجريبية",s_about:"ميزانية — منصة مالية ذكية.\nهذا نموذج أولي غير مربوط ببنوك فعلية ولا يقدّم استشارة استثمارية رسمية.",prot_on_toast:"تم تفعيل وضع الحماية الذكي ✅",
+},
+en:{dir:"ltr",langBtn:"ع",cur:"SAR",
+ w_slogan:"Your balance is not your buying power.",w_sub:"A smart finance platform that unifies your accounts and commitments, and tells you when spending is safe.",w_f1:"Safety Meter",w_f2:"Smart Guard",w_f3:"AI Coach",w_start:"Get Started →",
+ brand:"Mizaniyah",nav_home:"Home",nav_commit:"Commitments",nav_protect:"Protection",nav_coach:"Coach",nav_forecast:"Forecast",
+ t_home:"Mizaniyah",t_commit:"Commitments",t_protect:"Smart Protection",t_forecast:"Financial Forecast",t_settings:"Settings",
+ h_hi:"Hello, Yazid",h_scoreLabel:"Financial Health Score",h_level:"Beginner Wealth Builder",h_week:"4+ this week",h_alert:"Alert: upcoming commitments within 7 days worth {v}",h_savTitle:"Balance & Savings",h_savSub:"Available balance, savings, portfolio",h_comTitle:"Upcoming Commitments",h_comSub:"Tabby, Tamara, car installment, phone",h_netTitle:"Expected net after commitments",h_cta:"🛡️ Enable Protection Mode",
+ c_summary:"📄 Monthly Summary",c_totalTitle:"Total commitments this month",c_ratioTitle:"Commitments-to-income ratio",c_status:"ℹ️ Status: acceptable but needs monitoring",c_listTitle:"☰ Commitments",c_cta:"✅ Simulate Full Payment",c_ctaToast:"Full payment simulation — prototype with demo data",
+ com_tabby:"Tabby",com_tamara:"Tamara",com_car:"Car installment",com_phone:"Phone bill",com_credit:"Credit card",days:"in {n} days",risk_hi:"High",risk_mid:"Medium",risk_lo:"Low",
+ p_heroTitle:"Smart Protection Mode",p_heroDesc:"When enabled, the app analyzes only your discretionary spending and suggests moving a small percentage to savings or investment — always with your approval.",p_toggleLabel:"Enable Protection Mode",p_state_off:"Off",p_state_on:"On",p_essTag:"App does not interfere",p_essTitle:"Essential Expenses",p_funTag:"Analyzed smartly",p_funTitle:"Discretionary Expenses",p_simBtn:"☕ Simulate a discretionary purchase",
+ exp_fuel:"Fuel",exp_grocery:"Groceries",exp_pharmacy:"Pharmacy",exp_bills:"Bills",exp_coffee:"Coffee",exp_dining:"Fine dining",exp_cinema:"Cinema",exp_clothes:"Clothes",
+ sug_title:"Smart savings suggestion",sug_body:"You spent {spent} on {item}. Would you like to move {save} to your savings plan?",sug_reason:"{pct}% suggested based on your finances: {why}",sug_accept:"Transfer now",sug_skip:"Skip",sug_done:"Moved {v} to your savings ✅",sug_skipped:"Skipped — we won\u2019t nag you 👍",
+ f_title:"🧮 End-of-month forecast",f_expTitle:"Expected balance",f_warn:"Deficit risk of SAR 400–600 if discretionary spending rises",f_alertTitle:"Upcoming alert",f_alertSub:"Your next Tamara installment may strain your budget in 5 days",f_patTitle:"📊 This month\u2019s spending pattern",pat_essentials:"Essentials",pat_fun:"Discretionary",pat_commitments:"Commitments",pat_savings:"Savings",f_tipTitle:"Tip of the day",f_tip:"Cut dining spend by 20% this week to keep your score above 75.",
+ ai_title:"AI Financial Coach",ai_sub:"● Ask before you buy",ai_welcome:"I\u2019m your financial coach. Ask me anything — a purchase, an installment, travel, or a savings goal — and I\u2019ll analyze the decision with real numbers based on your income and commitments.",ai_placeholder:"Ask the coach...",q1:"Can I afford a SAR 2000 watch?",q2:"Can I take a SAR 1800 car installment?",q3:"Can I afford to travel next month?",q4:"How do I reach SAR 20000 savings?",
+ s_lang:"Language",s_dark:"Dark mode",s_notif:"Notifications",s_proto:"⚠️ Prototype with demo data",s_about:"Mizaniyah — a smart finance platform.\nThis is a prototype, not connected to real banks and not providing official investment advice.",prot_on_toast:"Smart Protection Mode enabled ✅",
+}};
+var LANG="ar";
+function detectLang(){var s=localStorage.getItem("miz_lang");if(s&&I18N[s])return s;var b=(navigator.language||"ar").slice(0,2);return I18N[b]?b:"ar";}
+function T(k,vars){var s=(I18N[LANG]&&I18N[LANG][k])||k;if(vars)for(var v in vars)s=s.split("{"+v+"}").join(vars[v]);return s;}
+function fmtNum(n){try{return new Intl.NumberFormat(LANG==="ar"?"ar-SA":"en-US").format(n);}catch(e){return n;}}
+function money(n){return LANG==="ar"?(fmtNum(n)+" "+T("cur")):(T("cur")+" "+fmtNum(n));}
+function setText(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function setLang(l){LANG=l;localStorage.setItem("miz_lang",l);applyLang();}
+function toggleLang(){setLang(LANG==="ar"?"en":"ar");}
+function applyLang(){
+ var D=I18N[LANG];document.documentElement.lang=LANG;document.documentElement.dir=D.dir;
+ setText("langLabel",D.langBtn);setText("w_lang",D.langBtn);setText("brandName",T("brand"));
+ setText("w_slogan",T("w_slogan"));setText("w_sub",T("w_sub"));setText("w_f1",T("w_f1"));setText("w_f2",T("w_f2"));setText("w_f3",T("w_f3"));setText("w_start",T("w_start"));
+ ["home","commit","protect","forecast","settings"].forEach(function(k){setText("t_"+k,T("t_"+k));});
+ renderNav();
+ setText("h_hi",T("h_hi"));setText("h_scoreLabel",T("h_scoreLabel"));setText("h_level",T("h_level"));setText("h_week",T("h_week"));setText("h_score",fmtNum(FIN.healthScore));
+ setText("h_alert",T("h_alert",{v:money(1250)}));
+ setText("h_savTitle",T("h_savTitle"));setText("h_sav",money(FIN.currentBalance));setText("h_savSub",T("h_savSub"));
+ setText("h_comTitle",T("h_comTitle"));setText("h_com",money(FIN.upcomingCommitments));setText("h_comSub",T("h_comSub"));
+ setText("h_netTitle",T("h_netTitle"));setText("h_net",money(FIN.currentBalance-FIN.upcomingCommitments));setText("h_cta",T("h_cta"));
+ setText("c_summary",T("c_summary"));setText("c_totalTitle",T("c_totalTitle"));setText("c_total",money(FIN.upcomingCommitments));
+ setText("c_ratioTitle",T("c_ratioTitle"));setText("c_ratio",fmtNum(38)+"%");setText("c_status",T("c_status"));setText("c_listTitle",T("c_listTitle"));setText("c_cta",T("c_cta"));
+ renderCommitments();
+ setText("p_heroTitle",T("p_heroTitle"));setText("p_heroDesc",T("p_heroDesc"));setText("p_toggleLabel",T("p_toggleLabel"));
+ var pt=document.getElementById("protToggle");setText("p_state",pt&&!pt.classList.contains("off")?T("p_state_on"):T("p_state_off"));
+ setText("p_essTag",T("p_essTag"));setText("p_essTitle",T("p_essTitle"));setText("p_funTag",T("p_funTag"));setText("p_funTitle",T("p_funTitle"));setText("p_simBtn",T("p_simBtn"));
+ renderExpenses();
+ setText("f_title",T("f_title"));setText("f_expTitle",T("f_expTitle"));setText("f_exp",money(FIN.expectedEndBalance));setText("f_warn",T("f_warn"));
+ setText("f_alertTitle",T("f_alertTitle"));setText("f_alertSub",T("f_alertSub"));setText("f_patTitle",T("f_patTitle"));setText("f_tipTitle",T("f_tipTitle"));setText("f_tip",T("f_tip"));
+ renderBars();
+ setText("ai_title",T("ai_title"));setText("ai_sub",T("ai_sub"));
+ var ci=document.getElementById("chatInput");if(ci)ci.placeholder=T("ai_placeholder");
+ renderQuick();
+ if(!document.getElementById("chatLog").children.length){pushB("ai",T("ai_welcome"));}
+ setText("s_lang",T("s_lang"));setText("s_dark",T("s_dark"));setText("s_notif",T("s_notif"));setText("s_proto",T("s_proto"));setText("s_about",T("s_about"));
+ document.getElementById("s_ar").classList.toggle("on",LANG==="ar");document.getElementById("s_en").classList.toggle("on",LANG==="en");
+}
+var ORDER=["home","commit","protect","coach","forecast"];
+var ICONS={home:"<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>",commit:"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>",protect:"<path d=\"M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z\"/>",coach:"<path d=\"M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z\"/>",forecast:"<path d=\"M3 17l5-5 4 4 8-8\"/><path d=\"M21 8v5h-5\"/>"};
+function renderNav(){var order=I18N[LANG].dir==="rtl"?ORDER.slice().reverse():ORDER;var h="";order.forEach(function(s){h+="<button class=\"nav\" data-nav=\""+s+"\" onclick=\"go('"+s+"')\"><svg viewBox=\"0 0 24 24\">"+ICONS[s]+"</svg>"+T("nav_"+s)+"</button>";});document.getElementById("navbar").innerHTML=h;markNav(current);}
+function renderCommitments(){var h="";FIN.commitments.forEach(function(c){h+="<div class=\"li\"><div class=\"av\" style=\"background:"+c.bg+"\">"+c.icon+"</div><div class=\"mid\" style=\"text-align:start\"><div class=\"t\">"+T("com_"+c.key)+"</div><div class=\"s\">📅 "+T("days",{n:fmtNum(c.days)})+"</div></div><div class=\"amt\">"+money(c.amount)+"<br><span class=\"tag "+c.risk+"\">"+T("risk_"+c.risk)+"</span></div></div>";});document.getElementById("c_list").innerHTML=h;}
+function renderExpenses(){var eg="";FIN.essentials.forEach(function(e){eg+="<div class=\"expcard\"><div class=\"ei\" style=\"background:var(--green-soft)\">"+e.icon+"</div><div style=\"text-align:start\"><div style=\"font-weight:700;font-size:14px\">"+T("exp_"+e.key)+"</div><div class=\"muted\">"+money(e.amount)+"</div></div></div>";});document.getElementById("p_essGrid").innerHTML=eg;var fg="";FIN.fun.forEach(function(e){fg+="<div class=\"expcard\"><div class=\"ei\" style=\"background:var(--orange-l)\">"+e.icon+"</div><div style=\"text-align:start\"><div style=\"font-weight:700;font-size:14px\">"+T("exp_"+e.key)+"</div><div class=\"muted\">"+money(e.amount)+"</div></div></div>";});document.getElementById("p_funGrid").innerHTML=fg;}
+function renderBars(){var rows=[["essentials",FIN.spend.essentials,50,"var(--emerald)"],["fun",FIN.spend.fun,75,"var(--orange)"],["commitments",FIN.spend.commitments,95,"var(--red)"],["savings",FIN.spend.savingsFlow,30,"#9fd8c2"]];var h="";rows.forEach(function(r){h+="<div style=\"display:flex;justify-content:space-between;font-size:13px;margin-top:10px\"><span style=\"font-weight:600\">"+T("pat_"+r[0])+"</span><span class=\"muted\">"+money(r[1])+"</span></div><div class=\"bar\"><i style=\"width:"+r[2]+"%;background:"+r[3]+"\"></i></div>";});document.getElementById("f_bars").innerHTML=h;}
+function renderQuick(){var qs=["q1","q2","q3","q4"];var h="";qs.forEach(function(q){var txt=T(q);h+="<button onclick=\"ask(this.dataset.q)\" data-q=\""+txt.replace(/"/g,"&quot;")+"\">"+txt+"</button>";});document.getElementById("quickChips").innerHTML=h;}
+var current="home";var scrollPos={};
+function markNav(s){document.querySelectorAll(".nav").forEach(function(el){el.classList.toggle("on",el.dataset.nav===s);});}
+function go(s){var sc=document.getElementById("scroll");if(current)scrollPos[current]=sc.scrollTop;
+ document.querySelectorAll(".screen").forEach(function(el){el.classList.toggle("active",el.dataset.screen===s);});
+ current=s;markNav(s);
+ document.getElementById("coachFooter").style.display=(s==="coach")?"block":"none";
+ sc.style.paddingBottom=(s==="coach")?"200px":"100px";
+ sc.scrollTop=scrollPos[s]||0;}
+function enterApp(){var w=document.getElementById("welcome");w.style.transition=".5s cubic-bezier(.7,0,.3,1)";w.style.transform="translateY(-100%)";w.style.opacity="0";setTimeout(function(){w.style.display="none";},520);}
+function toggleProt(b){b.classList.toggle("off");var on=!b.classList.contains("off");setText("p_state",on?T("p_state_on"):T("p_state_off"));if(on)toast(T("prot_on_toast"));}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.opacity="1";t.style.transform="translateX(-50%) translateY(0)";clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.opacity="0";t.style.transform="translateX(-50%) translateY(20px)";},3200);}
+var SWIPE_SCREENS=["home","commit","protect","coach","forecast"];
+function idx(){return SWIPE_SCREENS.indexOf(current);}
+function nextScreen(){var i=idx();if(i>=0&&i<SWIPE_SCREENS.length-1)go(SWIPE_SCREENS[i+1]);}
+function prevScreen(){var i=idx();if(i>0)go(SWIPE_SCREENS[i-1]);}
+var lock=false;function withLock(fn){if(lock)return;lock=true;fn();setTimeout(function(){lock=false;},550);}
+var tsX=0,tsY=0,atTop=false,atBottom=false;
+function edges(){var sc=document.getElementById("scroll");atTop=sc.scrollTop<=2;atBottom=(sc.scrollTop+sc.clientHeight)>=(sc.scrollHeight-2);}
+document.addEventListener("touchstart",function(e){if(current==="settings"||current==="coach")return;tsX=e.touches[0].clientX;tsY=e.touches[0].clientY;edges();},{passive:true});
+document.addEventListener("touchend",function(e){if(current==="settings"||current==="coach")return;var dx=e.changedTouches[0].clientX-tsX;var dy=e.changedTouches[0].clientY-tsY;var TH=70;
+ if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>TH){var rtl=I18N[LANG].dir==="rtl";if(dx<0){rtl?withLock(prevScreen):withLock(nextScreen);}else{rtl?withLock(nextScreen):withLock(prevScreen);}return;}
+ if(Math.abs(dy)>TH){if(dy<0&&atBottom)withLock(nextScreen);else if(dy>0&&atTop)withLock(prevScreen);}},{passive:true});
+var wheelAcc=0,wheelTimer=null;
+function initWheel(){document.getElementById("scroll").addEventListener("wheel",function(e){if(current==="settings"||current==="coach")return;edges();var d=e.deltaY;if((d>0&&atBottom)||(d<0&&atTop)){wheelAcc+=d;clearTimeout(wheelTimer);wheelTimer=setTimeout(function(){wheelAcc=0;},200);if(Math.abs(wheelAcc)>120){if(wheelAcc>0)withLock(nextScreen);else withLock(prevScreen);wheelAcc=0;}}else{wheelAcc=0;}},{passive:true});}
+function num(str){var m=(str+"").replace(/[,،]/g,"").match(/(\d{2,7})/);return m?parseInt(m[1],10):null;}
+function parseIntent(q){var s=(q+"").toLowerCase();var amount=num(q);
+ var buy=/(اشتري|أشتري|شراء|buy|afford|watch|ساعة|جوال|phone|laptop|لابتوب)/.test(s);
+ var install=/(قسط|أقساط|installment|قروض|loan|سيارة|car)/.test(s);
+ var travel=/(سفر|أسافر|اسافر|travel|trip|رحلة)/.test(s);
+ var bnpl=/(تابي|تمارا|tabby|tamara|bnpl|أسدد|اسدد|pay off)/.test(s);
+ var goal=/(ادخار|أوصل|اوصل|هدف|save|savings|reach)/.test(s);
+ var week=/(أسبوع|اسبوع|week)/.test(s);
+ if(install)return{intent:"installment",amount:amount};
+ if(travel)return{intent:"travel",amount:amount};
+ if(bnpl&&!buy)return{intent:"bnpl"};
+ if(goal&&!buy)return{intent:"savings_goal",amount:amount};
+ if(week&&!buy)return{intent:"weekly_budget"};
+ if(buy||amount)return{intent:"purchase",amount:amount};
+ return{intent:"general"};}
+function analyze(p){var net=FIN.currentBalance-FIN.upcomingCommitments;var ratio=Math.round(FIN.upcomingCommitments/FIN.monthlyIncome*100);var r={ratio:ratio,scoreBefore:FIN.healthScore};
+ if(p.intent==="purchase"){var a=p.amount||2000;var balAfter=FIN.currentBalance-a;var netAfter=net-a;var impact=Math.round(a/Math.max(net,1)*100);var drop=Math.min(20,Math.round(impact/4));r.amount=a;r.balanceAfter=balAfter;r.netAfter=netAfter;r.impactPct=impact;r.scoreAfter=Math.max(40,FIN.healthScore-drop);r.risk=netAfter<1500?"bad":(netAfter<3000?"warn":"ok");r.rec=r.risk==="ok"?"ok":(r.risk==="warn"?"warn":"delay");r.delayWeeks=r.risk==="ok"?0:3;return r;}
+ if(p.intent==="installment"){var mth=p.amount||1800;var newRatio=Math.round((FIN.upcomingCommitments+mth)/FIN.monthlyIncome*100);r.amount=mth;r.newRatio=newRatio;r.risk=newRatio>50?"bad":(newRatio>40?"warn":"ok");r.rec=r.risk;r.scoreAfter=Math.max(40,FIN.healthScore-(newRatio>50?12:6));return r;}
+ if(p.intent==="travel"){var cost=p.amount||3500;var netAfter2=net-cost;r.amount=cost;r.netAfter=netAfter2;r.risk=netAfter2<1000?"bad":(netAfter2<2500?"warn":"ok");r.rec=r.risk==="ok"?"ok":(r.risk==="warn"?"warn":"delay");r.scoreAfter=Math.max(40,FIN.healthScore-(r.risk==="bad"?10:4));return r;}
+ if(p.intent==="savings_goal"){var target=p.amount||20000;var monthlyCap=Math.max(300,Math.round(net*0.3));var months=Math.ceil((target-FIN.savings)/monthlyCap);r.target=target;r.monthly=monthlyCap;r.months=months;r.risk="ok";r.rec="ok";return r;}
+ if(p.intent==="bnpl"){r.risk="ok";r.rec="ok";return r;}
+ if(p.intent==="weekly_budget"){r.weekly=650;r.risk="ok";r.rec="ok";return r;}
+ return r;}
+function explain(p,r){var ar=LANG==="ar";var netNow=FIN.currentBalance-FIN.upcomingCommitments;
+ if(p.intent==="purchase"){return ar?("قرار شراء بـ "+money(r.amount)+". الصافي بعد الالتزامات "+money(netNow)+"، والشراء يستهلك ~"+r.impactPct+"% منه ويخفض سكورك من "+r.scoreBefore+" إلى "+r.scoreAfter+"."+(r.delayWeeks?(" الأفضل تأجيله ~"+r.delayWeeks+" أسابيع بعد سداد أقرب دفعة."):" وضعك يسمح به مع الحفاظ على احتياطي مريح.")):("Purchase of "+money(r.amount)+". Your net after commitments is "+money(netNow)+", using ~"+r.impactPct+"% of it and lowering your score from "+r.scoreBefore+" to "+r.scoreAfter+"."+(r.delayWeeks?(" Better to delay ~"+r.delayWeeks+" weeks after your next payment."):" Your position allows it while keeping a comfortable buffer."));}
+ if(p.intent==="installment"){return ar?("قسط شهري بـ "+money(r.amount)+" يرفع نسبة التزاماتك من "+r.ratio+"% إلى ~"+r.newRatio+"%. "+(r.risk==="bad"?("هذي منطقة خطر — أنصحك تأجيله أو تختار قسط أقل من "+money(1200)+"."):(r.risk==="warn"?"مقبول لكن راقب مصاريفك الترفيهية.":"ضمن المنطقة الآمنة."))):("A monthly installment of "+money(r.amount)+" raises your ratio from "+r.ratio+"% to ~"+r.newRatio+"%. "+(r.risk==="bad"?("Risk zone — consider delaying or choosing under "+money(1200)+"."):(r.risk==="warn"?"Acceptable, but watch discretionary spending.":"Within the safe zone.")));}
+ if(p.intent==="travel"){return ar?("رحلة بتكلفة تقديرية "+money(r.amount)+" تترك صافي "+money(r.netAfter)+" بعد الالتزامات. "+(r.risk==="bad"?"غير مناسب الآن — احتمال العجز مرتفع.":(r.risk==="warn"?"ممكن بشرط تقليل الترفيه هذا الشهر.":"مناسب مع الحفاظ على احتياطيك."))):("A trip costing ~"+money(r.amount)+" leaves a net of "+money(r.netAfter)+" after commitments. "+(r.risk==="bad"?"Not advisable now — deficit risk is high.":(r.risk==="warn"?"Possible if you cut discretionary spend this month.":"Fine while keeping your buffer.")));}
+ if(p.intent==="savings_goal"){return ar?("للوصول إلى "+money(r.target)+"، حوّل "+money(r.monthly)+" شهرياً وتوصل خلال ~"+r.months+" شهر بدون ضغط على أساسياتك."):("To reach "+money(r.target)+", move "+money(r.monthly)+" monthly and you\u2019ll get there in ~"+r.months+" months without straining essentials.");}
+ if(p.intent==="bnpl"){return ar?("سدّد أقرب دفعة (تابي "+money(420)+" خلال 3 أيام) أولاً لأنها الأعلى خطراً، ثم زد الادخار — هذا يرفع سكورك أسرع."):("Pay your nearest BNPL first (Tabby "+money(420)+" in 3 days) as it\u2019s highest-risk, then grow savings — this lifts your score faster.");}
+ if(p.intent==="weekly_budget"){return ar?("تقدر تصرف بأمان حتى "+money(r.weekly)+" على الترفيه هذا الأسبوع دون التأثير على سكورك."):("You can safely spend up to "+money(r.weekly)+" on discretionary items this week without affecting your score.");}
+ return ar?("بناءً على دخلك والتزاماتك ونمط صرفك، حافظ على مصاريفك الترفيهية تحت "+money(1000)+" شهرياً. اسألني عن أي قرار شراء محدد وأحلله لك بالأرقام."):("Based on your income, commitments and spending, keep discretionary spend under "+money(1000)+" monthly. Ask me about any specific decision and I\u2019ll analyze it with numbers.");}
+function recMeta(rec){var ar=LANG==="ar";if(rec==="ok")return{cls:"ok",label:ar?"مناسب الآن":"Affordable now"};if(rec==="warn")return{cls:"warn",label:ar?"ممكن بشروط":"Possible with caution"};if(rec==="delay")return{cls:"bad",label:ar?"يفضّل التأجيل":"Better to delay"};return{cls:"bad",label:ar?"غير مناسب حالياً":"Not advisable now"};}
+function decisionCard(p,r){if(p.intent==="general"||p.intent==="bnpl"||p.intent==="weekly_budget")return "";var ar=LANG==="ar";var meta=recMeta(r.rec);var rows=[];
+ if(p.intent==="purchase"){rows=[[ar?"الرصيد بعد الشراء":"Balance after purchase",money(r.balanceAfter)],[ar?"الصافي بعد الالتزامات":"Net after commitments",money(r.netAfter)],[ar?"نسبة الالتزامات":"Commitment ratio",r.ratio+"%"],[ar?"أثر السكور":"Score impact",r.scoreBefore+" → "+r.scoreAfter]];}
+ else if(p.intent==="installment"){rows=[[ar?"القسط الشهري":"Monthly installment",money(r.amount)],[ar?"نسبة الالتزامات الجديدة":"New commitment ratio",r.newRatio+"%"],[ar?"أثر السكور":"Score impact",r.scoreBefore+" → "+r.scoreAfter]];}
+ else if(p.intent==="travel"){rows=[[ar?"تكلفة الرحلة":"Trip cost",money(r.amount)],[ar?"الصافي بعد الالتزامات":"Net after commitments",money(r.netAfter)],[ar?"أثر السكور":"Score impact",r.scoreBefore+" → "+r.scoreAfter]];}
+ else if(p.intent==="savings_goal"){rows=[[ar?"الهدف":"Goal",money(r.target)],[ar?"التحويل الشهري":"Monthly transfer",money(r.monthly)],[ar?"المدة المتوقعة":"Estimated time",r.months+(ar?" شهر":" months")]];}
+ var h="<div class=\"dcard "+meta.cls+"\"><div class=\"dhead\"><div>"+(ar?"بطاقة تحليل القرار":"Decision analysis")+"</div><div class=\"rec\">"+(ar?"التوصية: ":"Recommendation: ")+meta.label+"</div></div>";rows.forEach(function(rw){h+="<div class=\"drow\"><span class=\"k\">"+rw[0]+"</span><span class=\"v\">"+rw[1]+"</span></div>";});if(r.delayWeeks)h+="<div class=\"daction\">"+(ar?("⏱️ الوقت الأنسب: بعد "+r.delayWeeks+" أسابيع — سدّد دفعة تابي أولاً"):("⏱️ Better timing: in "+r.delayWeeks+" weeks — pay the BNPL first"))+"</div>";h+="</div>";return h;}
+var AI_CONFIG={enabled:false,endpoint:"/api/coach"};
+function buildContext(){return{language:LANG,monthlyIncome:FIN.monthlyIncome,currentBalance:FIN.currentBalance,savings:FIN.savings,upcomingCommitments:FIN.upcomingCommitments,commitments:FIN.commitments,essentials:FIN.essentials,discretionary:FIN.fun,expectedEndBalance:FIN.expectedEndBalance,healthScore:FIN.healthScore};}
+async function coachService(question){
+ var p=parseIntent(question);var r=analyze(p);var localText=explain(p,r);var localCard=decisionCard(p,r);
+ var structured={language:LANG,intent:p.intent,amount:p.amount||null,context:buildContext(),computed:r};
+ if(!AI_CONFIG.enabled){return{text:localText,card:localCard,structured:structured,source:"deterministic"};}
+ try{var resp=await fetch(AI_CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question,structured:structured})});if(!resp.ok)throw new Error("bad status "+resp.status);var data=await resp.json();return{text:data.text||localText,card:localCard,structured:structured,source:"llm"};}
+ catch(e){return{text:localText,card:localCard,structured:structured,source:"fallback",error:String(e)};}}
+function pushB(cls,txt){var d=document.createElement("div");d.className="chat-b "+cls;d.textContent=txt;document.getElementById("chatLog").appendChild(d);scrollChat();return d;}
+function pushHTML(html){var d=document.createElement("div");d.innerHTML=html;var node=d.firstChild;if(node)document.getElementById("chatLog").appendChild(node);scrollChat();return node;}
+function scrollChat(){var sc=document.getElementById("scroll");setTimeout(function(){sc.scrollTop=sc.scrollHeight;},30);}
+function showTyping(){var d=document.createElement("div");d.className="chat-b ai typing";d.id="typing";d.innerHTML="<span></span><span></span><span></span>";document.getElementById("chatLog").appendChild(d);scrollChat();}
+function hideTyping(){var t=document.getElementById("typing");if(t)t.remove();}
+var busy=false;
+async function ask(q){if(busy||!q)return;busy=true;var sb=document.getElementById("sendBtn");if(sb)sb.disabled=true;
+ pushB("me",q);showTyping();
+ try{await new Promise(function(res){setTimeout(res,600);});var out=await coachService(q);hideTyping();pushB("ai",out.text);if(out.card)pushHTML(out.card);}
+ catch(e){hideTyping();pushB("ai",LANG==="ar"?"صار خطأ غير متوقع، حاول مرة ثانية.":"Something went wrong, please try again.");}
+ busy=false;if(sb)sb.disabled=false;}
+function sendChat(){var i=document.getElementById("chatInput");var v=(i.value||"").trim();if(!v)return;i.value="";ask(v);}
+function suggestPct(){var net=FIN.currentBalance-FIN.upcomingCommitments;var ratio=FIN.upcomingCommitments/FIN.monthlyIncome;var why,pct;
+ if(net>3500&&ratio<0.4){pct=3;why=LANG==="ar"?"وضعك المالي مريح":"your position is comfortable";}
+ else if(net>2000){pct=7;why=LANG==="ar"?"ضغط مالي متوسط":"moderate pressure";}
+ else{pct=12;why=LANG==="ar"?"ضغط مرتفع مع استمرار الصرف الترفيهي":"high pressure with ongoing discretionary spend";}
+ return{pct:pct,why:why};}
+var lastSpent=30,curSaveAmt=0;
+function simulatePurchase(){var pt=document.getElementById("protToggle");if(pt.classList.contains("off")){toast(LANG==="ar"?"فعّل وضع الحماية أولاً 🛡️":"Enable Protection Mode first 🛡️");return;}
+ var s=suggestPct();var item=T("exp_coffee");lastSpent=30;curSaveAmt=Math.max(1,Math.round(lastSpent*s.pct/100*100)/100);
+ var h="<div class=\"savecard\" id=\"saveCard\"><div class=\"sh\">💡 "+T("sug_title")+"</div>";
+ h+="<div style=\"font-size:14px;line-height:1.6\">"+T("sug_body",{spent:money(lastSpent),item:item,save:money(curSaveAmt)})+"</div>";
+ h+="<div class=\"muted\" style=\"font-size:12px;margin-top:6px\">"+T("sug_reason",{pct:s.pct,why:s.why})+"</div>";
+ h+="<div class=\"amt-in\"><button onclick=\"adjSave(-0.5)\">−</button><input id=\"saveAmt\" value=\""+curSaveAmt+"\" readonly><button onclick=\"adjSave(0.5)\">+</button><span class=\"muted\" style=\"margin-inline-start:6px\">"+T("cur")+"</span></div>";
+ h+="<div class=\"btns\"><button class=\"accept\" onclick=\"acceptSave()\">"+T("sug_accept")+"</button><button class=\"skip\" onclick=\"skipSave()\">"+T("sug_skip")+"</button></div></div>";
+ document.getElementById("p_suggestWrap").innerHTML=h;}
+function adjSave(d){curSaveAmt=Math.max(0.5,Math.round((curSaveAmt+d)*100)/100);document.getElementById("saveAmt").value=curSaveAmt;}
+function acceptSave(){FIN.savings+=curSaveAmt;toast(T("sug_done",{v:money(curSaveAmt)}));document.getElementById("p_suggestWrap").innerHTML="";}
+function skipSave(){toast(T("sug_skipped"));document.getElementById("p_suggestWrap").innerHTML="";}
+function boot(){LANG=detectLang();
+ var mani={name:"ميزانية | Mizaniyah",short_name:LANG==="ar"?"ميزانية":"Mizaniyah",start_url:"./",display:"standalone",background_color:"#0c2b22",theme_color:"#0c2b22",dir:I18N[LANG].dir,lang:LANG,icons:[{src:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><rect width=\"512\" height=\"512\" rx=\"120\" fill=\"#0e7a5f\"/><text x=\"256\" y=\"350\" font-size=\"280\" text-anchor=\"middle\" fill=\"#fff\">⚖️</text></svg>"),sizes:"any",type:"image/svg+xml",purpose:"any maskable"}]};
+ try{document.getElementById("mani").href="data:application/json;base64,"+btoa(unescape(encodeURIComponent(JSON.stringify(mani))));}catch(e){}
+ applyLang();initWheel();}
+boot();
+if("serviceWorker" in navigator){try{var swb=new Blob(["self.addEventListener(\"fetch\",function(){});"],{type:"text/javascript"});navigator.serviceWorker.register(URL.createObjectURL(swb)).catch(function(){});}catch(e){}}
+</script>
+</body></html>
